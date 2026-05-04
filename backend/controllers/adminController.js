@@ -260,6 +260,8 @@ const getAllBookings = async (req, res) => {
     }
 };
 
+
+
 const updateBookingStatus = async (req, res) => {
     try {
         const { bookingId } = req.params;
@@ -384,6 +386,8 @@ const getAllRoutes = async (req, res) => {
     }
 };
 
+
+
 // --- SETTLEMENTS & REPORTS ---
 
 const getTransactionReports = async (req, res) => {
@@ -395,7 +399,7 @@ const getTransactionReports = async (req, res) => {
     }
 };
 
-// --- CMS & NOTIFICATIONS ---
+// --- CMS & NOTIFICATIONS --- // CMS (Content Management System)
 
 const updateCMSContent = async (req, res) => {
     try {

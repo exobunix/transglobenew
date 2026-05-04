@@ -12,7 +12,9 @@ const {
     updateStatus,
     updateLocation,
     sendOTP,
-    verifyOTP
+    verifyOTP,
+    getUserDetailsForDriver, // Add This 
+    
 } = require('../controllers/driverController');
 const { getDriverPendingBookings } = require('../controllers/logisticsBookingController');
 const { verifyToken } = require('../middlewares/authMiddleware');
@@ -97,5 +99,9 @@ router.post('/fcm-token', verifyToken, (req, res, next) => {
     const { updateFCMToken } = require('../controllers/driverController');
     updateFCMToken(req, res, next);
 });
+
+// GET /api/driver/booking/:bookingId/user-details
+// FIX: User name, photo, phone not showing on driver ride request card
+router.get('/booking/:bookingId/user-details', verifyToken, getUserDetailsForDriver);
 
 module.exports = router;
