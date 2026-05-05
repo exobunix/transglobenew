@@ -100,7 +100,7 @@ router.post('/fcm-token', verifyToken, (req, res, next) => {
     updateFCMToken(req, res, next);
 });
 
-// GET /api/driver/booking/:bookingId/user-details
+// GET /api/driver/booking/:bookingId/user-getUserDetailsForDriver
 // FIX: User name, photo, phone not showing on driver ride request card
 router.get('/booking/:bookingId/user-details', verifyToken, getUserDetailsForDriver);
 
